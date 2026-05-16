@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatt Design · Atelier Visuel Unique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0B1120;
+            font-family: 'Inter', sans-serif;
+            color: #EAE6DD;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "FATT DESIGN ⚡ UNIQUE";
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 12px;
+            opacity: 0.08;
+            font-weight: 800;
+            letter-spacing: 4px;
+            pointer-events: none;
+            z-index: 0;
+            font-family: monospace;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 180, 71, 0.08) 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            padding: 32px 0 20px;
+            border-bottom: 2px solid rgba(255, 180, 71, 0.4);
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-monogram {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .monogram {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #0F172A, #020617);
+            border: 2px solid #FFB347;
+            transform: rotate(4deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #FFB347;
+            box-shadow: 8px 8px 0 rgba(255, 179, 71, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .logo-text {
+            font-size: 1.7rem;
+            font-weight: 700;
+            border-left: center;
+            letter-spacing: -0.02em;
+            background: linear-gradient(115deg, #FFE0B5, #FFB347, #FFD58C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text span {
+            font-weight: 400;
+            font-size: 1rem;
+            color: #FFB347;
+            background: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 42px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #CDC6B5;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #FFB347;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            padding: 90px 0 70px;
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 3.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title .accent {
+            color: #FFB347;
+            border-bottom: 4px dotted #FFB347;
+            display: inline-block;
+        }
+
+        .hero-desc {
+            margin: 32px 0 28px;
+            font-size: 1.1rem;
+            color: #B8AF9A;
+            border-left: 3px solid #FFB347;
+            padding-left: 22px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #FFB347;
+            color: #0B1120;
+            font-weight: 700;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.2s;
+            box-shadow: 0 8px 16px -6px rgba(255, 179, 71, 0.3);
+        }
+
+        .btn-secondary {
+            border: 1.5px solid #FFB347;
+            background: transparent;
+            color: #FFB347;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #FFA01E;
+            transform: translateY(-3px);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 179, 71, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .shape-blob {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 30% 20%, rgba(255,179,71,0.2), rgba(10,20,45,0.8));
+            border-radius: 60% 40% 50% 50% / 45% 50% 50% 55%;
+            filter: blur(35px);
+            position: absolute;
+            z-index: -1;
+            top: 10%;
+            right: 0;
+        }
+
+        .avatar-sign {
+            background: #111827;
+            border-radius: 30% 70% 70% 30% / 30% 35% 65% 70%;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid #FFB347;
+            transform: rotate(2deg);
+            box-shadow: 18px 18px 0 rgba(255,179,71,0.15);
+        }
+
+        .avatar-sign img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #FFB347;
+            margin-bottom: 12px;
+        }
+
+        .avatar-sign p {
+            margin-top: 8px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-top: 1px dashed rgba(255,179,71,0.2);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .section-title .title-deco {
+            width: 40px;
+            height: 4px;
+            background: #FFB347;
+            border-radius: 4px;
+        }
+
+        .portfolio-asym {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .port-item {
+            background: #111927;
+            border-radius: 32px;
+            overflow: hidden;
+            transition: all 0.25s;
+            border: 1px solid rgba(255,179,71,0.1);
+        }
+
+        .port-item:nth-child(odd) {
+            transform: translateY(-8px);
+        }
+        .port-item:nth-child(2) {
+            transform: translateX(12px);
+        }
+        .port-item:hover {
+            border-color: #FFB347;
+            transform: scale(1.01) translateY(-8px);
+        }
+
+        .port-img {
+            height: 240px;
+            overflow: hidden;
+        }
+        .port-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .port-item:hover .port-img img {
+            transform: scale(1.05);
+        }
+
+        .port-info {
+            padding: 22px;
+        }
+
+        .evaluation-block {
+            background: linear-gradient(125deg, #0F172F, #030712);
+            border-radius: 60px;
+            padding: 48px 40px;
+            margin: 30px 0;
+            border: 1px solid #FFB347;
+            box-shadow: 0 20px 35px -12px black;
+            text-align: center;
+        }
+
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .rating-stars i {
+            font-size: 2.2rem;
+            color: #FFB347;
+        }
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            max-width: 700px;
+            margin: 20px auto;
+            color: #ddd0bc;
+        }
+        .client-name {
+            font-weight: 600;
+            margin-top: 16px;
+            color: #FFB347;
+        }
+        .note-finale {
+            font-size: 2rem;
+            font-weight: 800;
+            background: rgba(255,179,71,0.2);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            margin-top: 20px;
+        }
+
+        .whatsapp-block {
+            text-align: center;
+            padding: 40px 20px;
+            background: #0E1626;
+            border-radius: 48px;
+            margin-top: 20px;
+            border: 1px solid rgba(255,179,71,0.3);
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: #25D366;
+            color: #0B1120;
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 16px 40px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp i {
+            font-size: 1.8rem;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20b859;
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 0 40px;
+            border-top: 1px solid rgba(255,179,71,0.2);
+        }
+
+        @media (max-width: 850px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .portfolio-asym { grid-template-columns: 1fr; }
+            .port-item:nth-child(odd), .port-item:nth-child(2) { transform: none; }
+            .hero-title { font-size: 2.6rem; }
+            .monogram { width: 55px; height: 55px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-bar">
+        <div class="logo-monogram">
+            <div class="logo-text">FATT<span>DESIGN</span></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#portfolio">Travaux</a></li>
+            <li><a href="#evaluation">Évaluation</a></li>
+            <li><a href="#contact">WhatsApp</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <section id="accueil">
+        <div class="container hero">
+            <div>
+                <h1 class="hero-title">Fatt Design <br><span class="accent">exclusivité totale, c’est moi seul.</span></h1>
+                <div class="hero-desc">Graphiste designer avec un langage visuel unique. Chaque projet est une création originale, pensée sur mesure — sans référence ni comparaison.</div>
+                <div class="btn-group">
+                    <a href="#portfolio" class="btn-primary">Voir mes créations</a>
+                    <a href="#contact" class="btn-secondary">Me contacter</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="shape-blob"></div>
+                <div class="avatar-sign">
+                    <img src="logo1.jpg" alt="Logo Fatt Design">
+                    <p>FATT · créateur singulier</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-title"><div class="title-deco"></div> Dernières réalisations</div>
+            <div class="portfolio-asym">
+                <div class="port-item">
+                    <div class="port-img"><img src="flyrs1.jpg" alt="Flyer design 1"></div>
+                    <div class="port-info"><h3>Flyer Événementiel</h3><p>Design percutant, couleur abricot & bleu</p></div>
+                </div>
+                <div class="port-item">
+                    <div class="port-img"><img src="flyrs2.jpg" alt="Flyer design 2"></div>
+                    <div class="port-info"><h3>Campagne promotionnelle</h3><p>Typographie audacieuse, mise en page dynamique</p></div>
+                </div>
+                <div class="port-item">
+                    <div class="port-img"><img src="flyrs3.jpg" alt="Flyer design 3"></div>
+                    <div class="port-info"><h3>Soirée culturelle</h3><p>Ambiance visuelle unique, identité forte</p></div>
+                </div>
+                <div class="port-item">
+                    <div class="port-img"><img src="flyrs4.png" alt="Autre création"></div>
+                    <div class="port-info"><h3>Identité graphique</h3><p>Projet exclusif pour marque premium</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="evaluation">
+        <div class="container evaluation-block">
+            <h2 style="font-size: 1.8rem; color:#FFB347;">⭐ Évaluation & retours clients</h2>
+            <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div class="testimonial-text">
+                “Travailler avec Fatt a transformé notre image. Une créativité sans limite, un sens du détail exceptionnel. Résultat bluffant.”
+            </div>
+            <div class="client-name">— Claire M., directrice artistique</div>
+            <div class="testimonial-text" style="font-size:1rem;">
+                “Un professionnel à l’écoute, des concepts uniques. Je recommande les yeux fermés.”
+            </div>
+            <div class="client-name">— Samuel R., fondateur de marque</div>
+            <div class="note-finale">Note moyenne : 5.0 / 5 ⭐</div>
+            <p style="margin-top: 28px; opacity:0.7;">Basé sur 24 projets réalisés avec satisfaction totale.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-title"><div class="title-deco"></div> Contact direct — WhatsApp</div>
+            <div class="whatsapp-block">
+                <p style="font-size: 1.2rem; margin-bottom: 24px;">📱 Échangez avec moi en un clic. Je réponds personnellement.</p>
+                <a href="https://wa.me/50912345678?text=Bonjour%20Fatt%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20votre%20travail." class="btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Écrire sur WhatsApp
+                </a>
+                
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© Fatt Design · atelier unique · création sans limites</p>
+        <div style="margin-top: 18px; display: flex; justify-content: center; gap: 24px;">
+            <i class="fab fa-instagram" style="color:#FFB347;"></i>
+            <i class="fab fa-behance" style="color:#FFB347;"></i>
+            <i class="fab fa-linkedin" style="color:#FFB347;"></i>
+        </div>
+        <p
